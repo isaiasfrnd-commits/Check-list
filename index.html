@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklist do Edital — Cadete (CFO) CBMGO</title>
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#dc2626">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #dc2626;
+      --accent-soft: rgba(220, 38, 38, 0.16);
+      --ok: #16a34a;
+      --ok-soft: rgba(22, 163, 74, 0.18);
+    }
+    body.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --card-2: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    body.light header {
+      background: rgba(255, 255, 255, 0.92);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .title-wrap { min-width: 0; }
+    .title-wrap h1 {
+      font-size: 1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .title-wrap p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .icon-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      cursor: pointer;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .progress-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #f87171;
+      text-transform: uppercase;
+    }
+    .progress-stats {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin: 6px 0 12px;
+      flex-wrap: wrap;
+    }
+    .pct { font-size: 2rem; font-weight: 800; }
+    .count { color: var(--muted); font-size: 0.92rem; }
+    .bar {
+      width: 100%;
+      height: 10px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .bar > div {
+      height: 100%;
+      background: linear-gradient(90deg, #dc2626, #f97316);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .btn {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn.danger {
+      color: #fca5a5;
+      border-color: rgba(220, 38, 38, 0.45);
+      background: var(--accent-soft);
+    }
+    .btn.ok {
+      color: #86efac;
+      border-color: rgba(22, 163, 74, 0.45);
+      background: var(--ok-soft);
+    }
+    .search {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .subject {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .subject-head {
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .subject-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: #fca5a5;
+    }
+    body.light .badge { color: #b91c1c; }
+    .subject-meta {
+      padding: 0 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    .subject-bar {
+      margin: 0 16px 12px;
+      height: 6px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .subject-bar > div {
+      height: 100%;
+      background: #16a34a;
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .topics {
+      border-top: 1px solid var(--border);
+    }
+    .subject.collapsed .topics,
+    .subject.collapsed .subject-meta,
+    .subject.collapsed .subject-bar {
+      display: none;
+    }
+    .topic {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .topic:last-child { border-bottom: none; }
+    .topic.done .topic-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .ok-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .topic.done .ok-btn {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+    .topic-body { flex: 1; min-width: 0; }
+    .topic-text { font-size: 0.93rem; }
+    .topic-note {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      color: #fde68a;
+      background: rgba(234, 179, 8, 0.12);
+      padding: 6px 8px;
+      border-radius: 8px;
+      border-left: 3px solid #eab308;
+    }
+    body.light .topic-note { color: #854d0e; }
+    .note-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    input[type="file"] { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">🔥</div>
+      <div class="title-wrap">
+        <h1>Checklist do Edital — Cadete (CFO)</h1>
+        <p>Edital nº 004/2022 • Instituto AOCP • 50 questões</p>
+      </div>
+    </div>
+    <button class="icon-btn" id="themeBtn" title="Alternar tema">☀️</button>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="progress-label">● Progresso Geral do Edital</div>
+      <div class="progress-stats">
+        <span class="pct" id="globalPct">0%</span>
+        <span class="count" id="globalCount">0 / 0 tópicos concluídos</span>
+      </div>
+      <div class="bar"><div id="globalBar"></div></div>
+
+      <div class="actions">
+        <button class="btn" id="exportBtn">⬇️ Exportar JSON</button>
+        <button class="btn" id="importBtn">⬆️ Importar JSON</button>
+        <input type="file" id="importFile" accept=".json,application/json" />
+        <button class="btn danger" id="resetBtn">🗑️ Resetar tudo</button>
+      </div>
+
+      <input class="search" id="searchInput" type="search" placeholder="Buscar assunto ou palavra-chave..." />
+
+      <div class="filters">
+        <button class="chip active" data-filter="all">Todos</button>
+        <button class="chip" data-filter="pending">Pendentes</button>
+        <button class="chip" data-filter="done">Concluídos (OK)</button>
+        <button class="btn" id="toggleAllBtn">Recolher todos</button>
+      </div>
+    </section>
+
+    <div id="subjectsContainer" style="display:flex;flex-direction:column;gap:14px;"></div>
+  </main>
+
+  <script>
+    (function () {
+      const DATA = [
+        {
+          id: "pt",
+          title: "1. Língua Portuguesa",
+          questions: "6 questões",
+          topics: [
+            "Compreensão e interpretação de texto",
+            "Tipologia e gêneros textuais",
+            "Significação das palavras (sinonímia, antonímia, homonímia, paronímia)",
+            "Ortografia oficial",
+            "Acentuação gráfica",
+            "Emprego das classes de palavras (substantivo, adjetivo, artigo, numeral, pronome, verbo, advérbio, preposição, conjunção, interjeição)",
+            "Emprego dos tempos e modos verbais",
+            "Vozes verbais",
+            "Formação de palavras (derivação e composição)",
+            "Sintaxe da oração e do período (termos essenciais, integrantes e acessórios)",
+            "Orações coordenadas e subordinadas",
+            "Concordância nominal e verbal",
+            "Regência nominal e verbal",
+            "Emprego do sinal indicativo de crase",
+            "Pontuação",
+            "Coesão e coerência textual",
+            "Reescrita de frases e parágrafos"
+          ]
+        },
+        {
+          id: "go",
+          title: "2. Realidade Étnica, Social, Histórica, Geográfica, Cultural, Política e Econômica de Goiás",
+          questions: "4 questões",
+          topics: [
+            "Formação econômica de Goiás: mineração no século XVIII",
+            "Agropecuária e consolidação do setor agrário em Goiás",
+            "Estrada de Ferro e integração econômica",
+            "Marcha para o Oeste e construção de Goiânia",
+            "Transferência da capital federal e impacto em Goiás (Brasília)",
+            "Industrialização, agroindústria e infraestrutura goiana",
+            "Aspectos físicos de Goiás: relevo, clima, hidrografia e vegetação (Cerrado)",
+            "População goiana: demografia, urbanização e migrações",
+            "Cultura, festas tradicionais e patrimônio histórico de Goiás",
+            "Divisão regional, política atual e economia contemporânea de Goiás"
+          ]
+        },
+        {
+          id: "rlm",
+          title: "3. Raciocínio Lógico e Matemático",
+          questions: "5 questões",
+          topics: [
+            "Estruturas lógicas e lógica de argumentação",
+            "Lógica sentencial: proposições, conectivos e tabelas-verdade",
+            "Equivalências lógicas e negação de proposições",
+            "Diagramas lógicos",
+            "Teoria dos conjuntos",
+            "Razão, proporção, regra de três simples e composta",
+            "Porcentagem e matemática financeira básica (juros simples e compostos)",
+            "Funções (afim, quadrática, exponencial e logarítmica)",
+            "Progressão aritmética (PA) e geométrica (PG)",
+            "Análise combinatória (princípio fundamental da contagem, arranjos, permutações e combinações)",
+            "Probabilidade",
+            "Estatística básica (média, moda, mediana e desvio padrão)"
+          ]
+        },
+        {
+          id: "fis",
+          title: "4. Física",
+          questions: "5 questões",
+          topics: [
+            "Grandezas físicas, unidades (SI) e vetores",
+            "Cinemática escalar e vetorial (MU, MUV, lançamento oblíquo, MCU)",
+            "Dinâmica: Leis de Newton e aplicações",
+            "Atrito, força centrípeta e planos inclinados",
+            "Trabalho, potência, energia mecânica e conservação",
+            "Impulso, quantidade de movimento e colisões",
+            "Estática e equilíbrio dos corpos rígidos",
+            "Hidrostática (pressão, Pascal, Stevin, Arquimedes)",
+            "Termologia, calorimetria e termodinâmica",
+            "Ondulatória e acústica",
+            "Óptica geométrica",
+            "Eletrostática, eletrodinâmica (Leis de Ohm, circuitos) e eletromagnetismo"
+          ]
+        },
+        {
+          id: "qui",
+          title: "5. Química",
+          questions: "5 questões",
+          topics: [
+            "Propriedades da matéria e transformações químicas",
+            "Estrutura atômica, modelos atômicos e tabela periódica",
+            "Ligações químicas e geometria molecular",
+            "Funções inorgânicas (ácidos, bases, sais e óxidos)",
+            "Reações químicas e balanceamento",
+            "Cálculos estequiométricos",
+            "Soluções: concentração comum, molaridade e diluição",
+            "Termoquímica",
+            "Cinética química",
+            "Equilíbrio químico e pH/pOH",
+            "Eletroquímica (oxirredução, NOX, pilhas e eletrólise)",
+            "Química orgânica básica e funções orgânicas"
+          ]
+        },
+        {
+          id: "bio",
+          title: "6. Biologia (Fisiologia Humana)",
+          questions: "4 questões",
+          topics: [
+            "Sistema digestório",
+            "Sistema respiratório",
+            "Sistema cardiovascular e circulação",
+            "Sistema nervoso e coordenação",
+            "Sistema endócrino",
+            "Sistema urinário / excretor",
+            "Sistema imunológico e sanguíneo",
+            "Sistema musculoesquelético e homeostase"
+          ]
+        },
+        {
+          id: "dir",
+          title: "7. Noções de Direito (Constitucional, Administrativo, Penal e Militar)",
+          questions: "9 questões",
+          topics: [
+            "Constituição Federal: direitos e garantias fundamentais (art. 5º)",
+            "Segurança pública na Constituição Federal (art. 144)",
+            "Organização político-administrativa e Administração Pública (art. 37)",
+            "Militares dos Estados (art. 42 da CF/88)",
+            "Princípios da Administração Pública",
+            "Atos administrativos: conceito, requisitos, atributos e extinção",
+            "Poderes administrativos (vinculado, discricionário, hierárquico, disciplinar, regulamentar e de polícia)",
+            "Improbidade administrativa e responsabilidade civil do Estado",
+            "Direito Penal: aplicação da lei penal, crime e imputabilidade",
+            "Crimes contra a Administração Pública",
+            "Direito Penal Militar: princípios e crimes militares em tempo de paz"
+          ]
+        },
+        {
+          id: "leg",
+          title: "8. Legislação Pertinente ao CBMGO",
+          questions: "6 questões",
+          topics: [
+            "Estatuto dos Bombeiros Militares do Estado de Goiás (Lei nº 11.416/1991)",
+            "Organização básica do CBMGO",
+            "Código de Ética e Disciplina dos Militares de Goiás (CEDIME)",
+            "Hierarquia, disciplina, deveres e direitos dos militares estaduais",
+            "Promoções e carreira de Oficial Combatente no CBMGO",
+            "Normas Técnicas do CBMGO (prevenção e combate a incêndio)"
+          ]
+        },
+        {
+          id: "cbm",
+          title: "9. Conhecimentos Específicos / Doutrina Bombeiro Militar",
+          questions: "6 questões",
+          topics: [
+            "Protocolo de Suporte Básico de Vida (SBV) — avaliação da cena e da vítima",
+            "Reanimação cardiopulmonar (RCP) e uso do DEA",
+            "Controle de hemorragias, choque, queimaduras e fraturas",
+            "Teoria do fogo: triângulo e tetraedro do fogo",
+            "Classes de incêndio e agentes extintores",
+            "Métodos de extinção e propagação do calor (condução, convecção e irradiação)"
+          ]
+        }
+      ];
+
+      const STORAGE_KEY = "checklist_cfo_cbmgo_v1";
+      let state = { done: {}, notes: {}, collapsed: {} };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            done: parsed.done || {},
+            notes: parsed.notes || {},
+            collapsed: parsed.collapsed || {}
+          };
+        }
+      } catch (e) {}
+
+      let currentFilter = "all";
+      let searchTerm = "";
+
+      function save() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      }
+
+      function topicKey(subId, idx) {
+        return `${subId}_${idx}`;
+      }
+
+      function updateProgress() {
+        let total = 0, done = 0;
+        DATA.forEach(s => {
+          s.topics.forEach((_, idx) => {
+            total++;
+            if (state.done[topicKey(s.id, idx)]) done++;
+          });
+        });
+        const pct = total ? Math.round((done / total) * 100) : 0;
+        document.getElementById("globalPct").textContent = `${pct}%`;
+        document.getElementById("globalCount").textContent = `${done} / ${total} tópicos concluídos`;
+        document.getElementById("globalBar").style.width = `${pct}%`;
+      }
+
+      function render() {
+        const container = document.getElementById("subjectsContainer");
+        container.innerHTML = "";
+        const q = searchTerm.trim().toLowerCase();
+
+        DATA.forEach(sub => {
+          const filteredTopics = sub.topics
+            .map((text, idx) => ({ text, idx, key: topicKey(sub.id, idx) }))
+            .filter(item => {
+              const isDone = !!state.done[item.key];
+              if (currentFilter === "pending" && isDone) return false;
+              if (currentFilter === "done" && !isDone) return false;
+              if (q && !item.text.toLowerCase().includes(q) && !sub.title.toLowerCase().includes(q)) return false;
+              return true;
+            });
+
+          if (filteredTopics.length === 0) return;
+
+          const subTotal = sub.topics.length;
+          const subDone = sub.topics.filter((_, idx) => state.done[topicKey(sub.id, idx)]).length;
+          const subPct = Math.round((subDone / subTotal) * 100);
+
+          const card = document.createElement("section");
+          card.className = "subject" + (state.collapsed[sub.id] ? " collapsed" : "");
+
+          const head = document.createElement("div");
+          head.className = "subject-head";
+          head.innerHTML = `
+            <div class="subject-title">
+              <span>${state.collapsed[sub.id] ? "▸" : "▾"}</span>
+              <span>${sub.title}</span>
+              <span class="badge">${sub.questions}</span>
+            </div>
+          `;
+          head.onclick = () => {
+            state.collapsed[sub.id] = !state.collapsed[sub.id];
+            save();
+            render();
+          };
+
+          const meta = document.createElement("div");
+          meta.className = "subject-meta";
+          const allSubDone = subDone === subTotal;
+          meta.innerHTML = `<span>${subDone} / ${subTotal} OK (${subPct}%)</span>`;
+          const markAllBtn = document.createElement("button");
+          markAllBtn.className = "btn " + (allSubDone ? "danger" : "ok");
+          markAllBtn.textContent = allSubDone ? "Desmarcar todos" : "Marcar todos";
+          markAllBtn.onclick = (e) => {
+            e.stopPropagation();
+            sub.topics.forEach((_, idx) => {
+              state.done[topicKey(sub.id, idx)] = !allSubDone;
+            });
+            save();
+            render();
+          };
+          meta.appendChild(markAllBtn);
+
+          const bar = document.createElement("div");
+          bar.className = "subject-bar";
+          bar.innerHTML = `<div style="width:${subPct}%"></div>`;
+
+          const list = document.createElement("div");
+          list.className = "topics";
+
+          filteredTopics.forEach(item => {
+            const isDone = !!state.done[item.key];
+            const note = state.notes[item.key] || "";
+            const row = document.createElement("div");
+            row.className = "topic" + (isDone ? " done" : "");
+
+            const okBtn = document.createElement("button");
+            okBtn.className = "ok-btn";
+            okBtn.textContent = isDone ? "✓ OK" : "☐ OK";
+            okBtn.onclick = () => {
+              state.done[item.key] = !isDone;
+              save();
+              render();
+            };
+
+            const body = document.createElement("div");
+            body.className = "topic-body";
+            body.innerHTML = `<div class="topic-text">${item.text}</div>`;
+            if (note) {
+              const noteDiv = document.createElement("div");
+              noteDiv.className = "topic-note";
+              noteDiv.textContent = note;
+              body.appendChild(noteDiv);
+            }
+
+            const noteBtn = document.createElement("button");
+            noteBtn.className = "note-btn";
+            noteBtn.title = "Adicionar observação";
+            noteBtn.textContent = "✏️";
+            noteBtn.onclick = () => {
+              const val = prompt("Anotação rápida para este tópico (deixe vazio para apagar):", note);
+              if (val !== null) {
+                if (val.trim()) state.notes[item.key] = val.trim();
+                else delete state.notes[item.key];
+                save();
+                render();
+              }
+            };
+
+            row.appendChild(okBtn);
+            row.appendChild(body);
+            row.appendChild(noteBtn);
+            list.appendChild(row);
+          });
+
+          card.appendChild(head);
+          card.appendChild(meta);
+          card.appendChild(bar);
+          card.appendChild(list);
+          container.appendChild(card);
+        });
+
+        updateProgress();
+      }
+
+      document.querySelectorAll(".chip").forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+          btn.classList.add("active");
+          currentFilter = btn.dataset.filter;
+          render();
+        };
+      });
+
+      document.getElementById("searchInput").oninput = (e) => {
+        searchTerm = e.target.value;
+        render();
+      };
+
+      let allCollapsed = false;
+      document.getElementById("toggleAllBtn").onclick = (e) => {
+        allCollapsed = !allCollapsed;
+        DATA.forEach(s => state.collapsed[s.id] = allCollapsed);
+        e.target.textContent = allCollapsed ? "Expandir todos" : "Recolher todos";
+        save();
+        render();
+      };
+
+      document.getElementById("themeBtn").onclick = () => {
+        document.body.classList.toggle("light");
+        document.getElementById("themeBtn").textContent =
+          document.body.classList.contains("light") ? "🌙" : "☀️";
+      };
+
+      document.getElementById("exportBtn").onclick = () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "backup_checklist_cfo_cbmgo.json";
+        a.click();
+      };
+
+      document.getElementById("importBtn").onclick = () => {
+        document.getElementById("importFile").click();
+      };
+
+      document.getElementById("importFile").onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            state = { done: parsed.done || {}, notes: parsed.notes || {}, collapsed: parsed.collapsed || {} };
+            save();
+            render();
+            alert("Backup importado com sucesso!");
+          } catch {
+            alert("Arquivo JSON inválido.");
+          }
+        };
+        reader.readAsText(file);
+      };
+
+      document.getElementById("resetBtn").onclick = () => {
+        if (confirm("Tem certeza que deseja desmarcar todos os tópicos e apagar as anotações?")) {
+          state = { done: {}, notes: {}, collapsed: {} };
+          save();
+          render();
+        }
+      };
+
+      render();
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("/sw.js").catch(() => {});
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
